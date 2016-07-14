@@ -3,8 +3,8 @@ The `agutil.security` includes the `SecureSocket` class, which allows for secure
 `new()` is the preferred method for constructing a `SecureSocket`, and so the actual constructor will not be documented
 
 #####API
-* new(address, port, password=None, defaultbits=4096, verbose=False)
-  Creates a new `SecureSocket` connection.  If _address_ is '' or 'listen', it will listen for an incoming connection instead of attempting to connect to a remote socket.  _password_ is optional, and disabled by default.  If set, it is used to generate an AES cipher which is used for the exchange of the initial encryption keys.  If _password_ is set, both sockets must set the same password to connect.  _defaultbits_ sets the default size of rsa keys for new channels.  The default text channel (which is opened automatically during the establishment of a connection) is set using the connecting socket's _defaultbits_ setting (not the listening socket's).  _verbose_ is a flag which enables some output from sockets during their operation
+* SecureSocket(self, address, port, initPassword=None, defaultbits=4096, verbose=False, console=False) _(constructor)_
+  Creates a new `SecureSocket` connection.  If _address_ is '' or 'listen', it will listen for an incoming connection instead of attempting to connect to a remote socket.  _password_ is optional, and disabled by default.  If set, it is used to generate an AES cipher which is used for the exchange of the initial encryption keys.  If _password_ is set, both sockets must set the same password to connect.  _defaultbits_ sets the default size of rsa keys for new channels.  The default text channel (which is opened automatically during the establishment of a connection) is set using the connecting socket's _defaultbits_ setting (not the listening socket's).  _verbose_ is a flag which enables some output from sockets during their operation.  `agutil.security.new()` can be used as an alias to this function.
 
 #####security.SECURESOCKET API
 * SecureSocket.new\_channel(self, name, rsabits=-1, mode='text')
