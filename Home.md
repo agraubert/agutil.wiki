@@ -9,7 +9,9 @@ Use the links in the sidebar to view documentation for specific modules within t
 
 Note on documentation: The wiki is kept up to date with the `master` branch.  Documentation for new features, or changes to existing features, is kept in the README file of various feature branches, and merged into the `dev` branch.  Once a new release is being prepared, this wiki documentation will be updated, and the changes will be removed from the `dev` branch README
 
-Policy on PRs from forked repos:  
+***
+
+#####Policy on PRs from forked repos:
 I try to follow a consistent branch system in my repo, so PRs into this repo must merge into the correct branch.  Here are the general guidelines for opening a PR:
 * If you're adding a new feature or minor bugfix, please merge to the `dev` branch. 
 * If you're adding an urgent bugfix, I'll have to open a PR myself to merge (urgent bugfixes merge into `hotfix` branches first for staging; I'll have to spawn a new hotfix branch, merge your PR into it, and make other changes to prep for a new deployment).
