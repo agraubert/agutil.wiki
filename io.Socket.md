@@ -24,5 +24,8 @@ The `agutil.io` module includes the class `Socket`.
   If _time_ is 0, the socket is set to non-blocking mode
   If _time_ is None, the socket is set to blocking mode
 
+* Socket.gettimeout()
+  Returns the timeout set on the underlying socket
+
 * Socket.close()
   Shuts down and closes the connection
