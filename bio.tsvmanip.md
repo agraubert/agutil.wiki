@@ -1,5 +1,5 @@
 ## bio.TSVMANIP
-The `agutil.tsvManip` module provides a command line interface for modifying large tsv files.
+The `agutil.bio` module provides a command line interface for modifying large tsv files.
 While not _strictly_ biology oriented, its original purpose was to parse and rearrange different fields of bed files
 
 ######COMMAND USAGE
