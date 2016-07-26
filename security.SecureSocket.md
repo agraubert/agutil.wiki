@@ -5,12 +5,12 @@ A `SecureSocket` class allows for encrypted communications using RSA or AES encr
 The previous `agutil.security.SecureSocket` class has been completely overhauled to provide lower-level functionality.  For a class similar to the old `SecureSocket` see: `SecureConnection`.
 
 #####API
-* SecureSocket(socket, password=None, rsabits=4096, verbose=False, timeout=3) _(constructor)_
+* SecureSocket(socket, password=None, rsabits=4096, timeout=3, logmethod=DummyLog) _(constructor)_
   Initializes an `agutil.security.SecureSocket` object around an `agutil.io.Socket` instance.
   Generates a new RSA keypair of _rsabits_ size, and exchanges public keys with the remote socket (which must also be a `SecureSocket`).
   If _password_ is set, and not None, it is used to generate an AES ECB cipher which is used to encrypt all basic communications between the sockets (the remote socket must use the same password).
-  If _verbose_ is True, the `SecureSocket` will print verbose messages regarding the activity through the socket
   _timeout_ sets the default timeout for receiving incoming messages.
+  _logmethod_ specifies a logging object to use.  It defaults to `agutil.DummyLog` (which does not log anything).  _logmethod_ may either be an `agutil.Logger` class, or a bound method returned by `agutil.Logger.bindToSender()`.
 
 * SecureSocket.send(msg, channel='__rsa__')
 * SecureScoket.sendRSA(msg, channel='__rsa__')
