@@ -2,13 +2,13 @@
 The `agutil.security` module includes the `SecureConnection` class which provides a high-level interface for sending and receiving secure messages and files.  All tasks are run in background threads, each exchanging data over a different channel on the underlying SecureSocket, allowing for many simultaneous tasks to be run.
 
 #####API
-* SecureConnection(address, port, password=None, rsabits=4096, verbose=False, timeout=3) _(constructor)_
+* SecureConnection(address, port, password=None, rsabits=4096, timeout=3, logmethod=DummyLog) _(constructor)_
   Opens a new secure connection to the address specified by opening a new `SecureSocket` to use internally.
   If _address_ is set to '' or 'listen', the `SecureConnection` will listen for an incoming connection on _port_.
   Otherwise, it attempts to connect to another `SecureConnection` on the specified _port_ at _address_.
   _password_ and _rsabits_ configure the internal `SecureSocket`, and are used for its constructor.
-  _verbose_ sets the `SecureConnection` and its internal components to print verbose messages.
-  _timeout_ sets the default timeout on the internal `SecureSocket`
+  _timeout_ sets the default timeout on the internal `SecureSocket`.
+  _logmethod_ specifies a logging object to use.  It defaults to `agutil.DummyLog` (which does not log anything).  _logmethod_ may either be an `agutil.Logger` class, or a bound method returned by `agutil.Logger.bindToSender()`.
 
 * SecureConnection.send(msg, retries=1)
   Starts a background task to send _msg_ to the remote socket using RSA encryption.  _retries_ sets the number of attempts that will be made to send _msg_ if the remote socket fails to reconstruct and decrypt the message
