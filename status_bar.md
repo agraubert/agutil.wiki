@@ -4,7 +4,7 @@ A `status_bar` instance provides a status indicator which can be updated at any 
 The display is only updated when necessary, so there is minimal drawback for updating the instance frequently
 
 ###### API
-* status_bar(maximum, show_percent = False, init=True, prepend="", append="", cols=int(get_terminal_size()[0]/2), update_threshold=.00005, debugging=False, transcript=None) _(constructor)_
+* status_bar(maximum, show_percent = False, init=True, prepend="", append="", cols=int(get_terminal_size()[0]/2), update_threshold=.00005, debugging=False _(constructor)_
   Creates a new status_bar instance ranging from 0 to _maximum_
 
   _show\_percent_ toggles whether or not a percentage meter should be displayed to the right of the bar
@@ -20,8 +20,6 @@ The display is only updated when necessary, so there is minimal drawback for upd
   _update\_threshold_ sets the minimum change in percentage to trigger an update to the percentage meter
 
   _debugging_ triggers the status_bar to never print to stdout.  If set true, no output will be produced, but exact string of what *would* be displayed is maintained at all times in the _display_ attribute
-
-  _transcript_ is a filepath to where the status bar should keep a log of all changes to the display.  If _transcript_ is None (the default value) or False, logging is disabled.  **WARNING** Using the transcript will slow down performance by requiring the status bar to make frequent i/o every time the display is modified.  Useful for debugging issues with prepended or appended text, but not recommended if the transcript is not needed
 
 * status_bar.update(value)
   updates the display iff _value_ would require a change in the length of the progress bar, or if it changes the percentage readout by at least _update\_threshold_
