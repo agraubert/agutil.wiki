@@ -9,7 +9,7 @@ The previous `agutil.security.SecureSocket` class has been completely overhauled
   Initializes an `agutil.security.SecureSocket` object around an `agutil.io.Socket` instance.
   Generates a new RSA keypair of _rsabits_ size, and exchanges public keys with the remote socket (which must also be a `SecureSocket`).
   If _password_ is set, and not None, it is used to generate an AES ECB cipher which is used to encrypt all basic communications between the sockets (the remote socket must use the same password).
-  _timeout_ sets the default timeout for receiving incoming messages.
+  _timeout_ sets the default timeout for receiving incoming messages (must be None or a non-negative integer).
   _logmethod_ specifies a logging object to use.  It defaults to `agutil.DummyLog` (which does not log anything).  _logmethod_ may either be an `agutil.Logger` class, or a bound method returned by `agutil.Logger.bindToSender()`.
 
 * SecureSocket.send(msg, channel='__rsa__')
