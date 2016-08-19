@@ -22,15 +22,27 @@ The display is only updated when necessary, so there is minimal drawback for upd
   _debugging_ triggers the status_bar to never print to stdout.  If set true, no output will be produced, but exact string of what *would* be displayed is maintained at all times in the _display_ attribute
 
 * status_bar.update(value)
+
   updates the display iff _value_ would require a change in the length of the progress bar, or if it changes the percentage readout by at least _update\_threshold_
 
-* status_bar.clear(erase=False)
+* status_bar.clear(erase=True)
+
   Clears the readout from stdout.
   If _erase_ is true, the readout is cleared entirely.
   Otherwise, the cursor position is simply reset to the front of the bar, which will overwrite characters in the readout with subsequent output to stdout by any source
 
 * status_bar.prepend(text, updateText=True)
+
   Displays _text_ to the left of the bar. It will always remain to the left of the bar as the display updates.  **WARNING** Prepended text offsets the bar.  If any part of the bar (including prepended or appended text) extends beyond a single line on the console, the status bar will not display properly.  Prepended text should be kept short. If _updateText_ is True, the display is immediately re-drawn to reflect the new text.  Otherwise, the display will wait until the next time update() is called before updating the text
 
 * status_bar.append(text, updateText=True)
+
   Displays _text_ to the right of the bar.  It will always remain to the right of the bar as the display updates.  **WARNING** Appended text extends the display.  If any part of the bar (including prepended or appended text) extends beyond a single line of the console, the status bar will not display properly.  Appended text should be kept short. If _updateText_ is True, the display is immediately re-drawn to reflect the new text.  Otherwise, the display will wait until the next time update() is called before updating the text
+
+* status_bar.\_\_enter\_\_() _(Context manager entry)_
+
+  Immediately initializes the display and returns the status_bar object
+
+* status_bar.\_\_exit\_\_(self, type, value, traceback) _(Context manager exit)_
+
+  Clears and erases the display
