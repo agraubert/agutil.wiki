@@ -21,3 +21,9 @@ The `.send()` and `.recv()` methods now take an (optional) additional _channel_ 
 
 * QueuedSocket.gettimeout()
   Returns the current timeout.  This method is identical to `agutil.io.Socket.gettimeout()`
+
+---
+
+#####Note on padding:
+
+QueuedSockets add a few extra bytes to each message sent to indicate the channel of the message.  In addition to the padding added by the underlying agutil.io.Socket protocol (see [this note](https://github.com/agraubert/agutil/wiki/io.Socket#note-on-padding) for a description of Socket message padding), QueuedSockets add a minimum of 5 bytes to each message.  The formula for the exact amount of padding added for a channel name with a length _len_ is as follows: `padding = 4 + len`
