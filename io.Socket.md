@@ -32,6 +32,6 @@ The `agutil.io` module includes the class `Socket`.
 
 ---
 
-Note on padding:
+#####Note on padding:
 
 Socket objects add a few bytes to every message sent to ensure message integrity while allowing the user to send messages of arbitrary length.  Each message is preceded by 2 or more bytes indicating the length of the message to follow, and is followed by 3 bytes of padding to detect errors in transmission.  The amount of padding is at least 5 bytes, but increases proportional to the log of the message length.  The formula for the exact amount of padding bytes added for a message with length _len_ is as follows: `padding = 4 + ceil(log16(3 + len))`
