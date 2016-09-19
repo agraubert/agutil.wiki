@@ -25,3 +25,7 @@ The `agutil.security` module includes the `SecureConnection` class which provide
 * SecureConnection.shutdown(timeout=-1)
 * SecureConnection.close(timeout=-1)
   Closes the connection.  The `SecureConnection` immediately stops accepting new commands from both the user and the remote socket (but currently queued or running tasks are allowed to queue new tasks).  Waits up to _timeout_ seconds for all currently runnning tasks to complete.  Then (regardless of if all tasks completed or not) it prevents any new tasks from being queued.  Lastly, the internal `SecureSocket` connection is closed.
+
+* secureconnection.flush()
+
+  Waits for all actively running tasks to complete, then returns
