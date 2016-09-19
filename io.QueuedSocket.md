@@ -22,6 +22,10 @@ The `.send()` and `.recv()` methods now take an (optional) additional _channel_ 
 * QueuedSocket.gettimeout()
   Returns the current timeout.  This method is identical to `agutil.io.Socket.gettimeout()`
 
+* queuedsocket.flush()
+
+  Waits for all queued outgoing messages to be sent, then returns.
+
 ---
 
 #####Note on padding:
