@@ -27,7 +27,7 @@ While not _strictly_ biology oriented, its original purpose was to parse and rea
                         underscore (\_) indicates no delimiter for that column.
                         To use a delimiter consisting entirely of one or more
                         underscores, append a single underscore to the end of
-                        the delimiter string. (Ex: '--delim \__' (two
+                        the delimiter string. (Ex: '--delim \_\_' (two
                         underscores) indicates a delimiter of '\_' (one
                         underscore) ). Multiple delimiters can be provided for
                         the same column by prefixing the delimiters for the
