@@ -36,9 +36,9 @@ While not _strictly_ biology oriented, its original purpose was to parse and rea
                         columns from subsequent splits. Prefixed delimiter
                         inputs will not affect the matching of unprefixed
                         delimiters to columns. (Ex: --col 0 --col 1 --delim
-                        <used for col 0> --delim <used for col 1>) (Ex: --col
-                        1 --col 4 --delim <used for col 1> --delim <used for
-                        col 4> --delim 1:<used for col 1>)
+                        \<used for col 0\> --delim \<used for col 1\>) (Ex: --col
+                        1 --col 4 --delim \<used for col 1\> --delim \<used for
+                        col 4\> --delim 1:\<used for col 1\>)
 
   _--i0 COL_              Selected columns should be shifted from 1 to 0 index.
                         This is applied after selected columns are plucked
