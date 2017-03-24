@@ -2,7 +2,7 @@
 The `agutil.bio` module provides a command line interface for modifying large tsv files.
 While not _strictly_ biology oriented, its original purpose was to parse and rearrange different fields of bed files
 
-######COMMAND USAGE
+###### COMMAND USAGE
 * `$ tsvmanip <input> <output> [--no-headers] [-c COLUMN] [-d DELIMITER] [--i0 COL] [-s COL] [-m IN:OUT] [-v]`
 
   Parses _input_ according to the following arguments, and writes to _output_
