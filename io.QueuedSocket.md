@@ -1,9 +1,9 @@
-##io.QUEUEDSOCKET
+## io.QUEUEDSOCKET
 The `agutil.io` module includes the class `QueuedSocket` which wraps a regular `agutil.io.Socket` class.
 `QueuedSocket` instances are designed to allow multiple threads to utilize the same socket by dividing data across multiple channels.
 The `.send()` and `.recv()` methods now take an (optional) additional _channel_ argument compared to the methods on a regular `agutil.io.Socket` instance (API below).  `.send()` and `.recv()` will send and receive data across the specified channel.
 
-#####API
+##### API
 * QueuedSocket(socket, logmethod=DummyLog) _(constructor)_
   Takes an `agutil.io.Socket` class to extend.  _logmethod_ specifies a logging object to use.  It defaults to `agutil.DummyLog` (which does not log anything).  _logmethod_ may either be an `agutil.Logger` class, or a bound method returned by `agutil.Logger.bindToSender()`.
 
@@ -28,6 +28,6 @@ The `.send()` and `.recv()` methods now take an (optional) additional _channel_ 
 
 ---
 
-#####Note on padding:
+##### Note on padding:
 
 QueuedSockets add a few extra bytes to each message sent to indicate the channel of the message.  In addition to the padding added by the underlying agutil.io.Socket protocol (see [this note](https://github.com/agraubert/agutil/wiki/io.Socket#note-on-padding) for a description of Socket message padding), QueuedSockets add a minimum of 5 bytes to each message.  The formula for the exact amount of padding added for a channel name with a length _len_ is as follows: `padding = 5 + len`
