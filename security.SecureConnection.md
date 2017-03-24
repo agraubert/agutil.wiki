@@ -1,7 +1,7 @@
-##security.SECURECONNECTION
+## security.SECURECONNECTION
 The `agutil.security` module includes the `SecureConnection` class which provides a high-level interface for sending and receiving secure messages and files.  All tasks are run in background threads, each exchanging data over a different channel on the underlying SecureSocket, allowing for many simultaneous tasks to be run.
 
-#####API
+##### API
 * SecureConnection(address, port, password=None, rsabits=4096, timeout=3, logmethod=DummyLog) _(constructor)_
   Opens a new secure connection to the address specified by opening a new `SecureSocket` to use internally.
   If _address_ is set to '' or 'listen', the `SecureConnection` will listen for an incoming connection on _port_.
