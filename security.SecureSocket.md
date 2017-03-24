@@ -1,10 +1,10 @@
-##security.SECURESOCKET
+## security.SECURESOCKET
 The `agutil.security` module includes the `SecureSocket` class, which wraps over an `agutil.io.Socket` instance.
 A `SecureSocket` class allows for encrypted communications using RSA or AES encryption.  This class extends [agutil.io.QueuedSocket](https://github.com/agraubert/agutil/wiki/io.QueuedSocket), so in addition to the methods listed below, it supports all methods of the QueuedSocket class.
 
 The previous `agutil.security.SecureSocket` class has been completely overhauled to provide lower-level functionality.  For a class similar to the old `SecureSocket` see: `SecureConnection`.
 
-#####API
+##### API
 * SecureSocket(socket, password=None, rsabits=4096, timeout=3, logmethod=DummyLog) _(constructor)_
   Initializes an `agutil.security.SecureSocket` object around an `agutil.io.Socket` instance.
   Generates a new RSA keypair of _rsabits_ size, and exchanges public keys with the remote socket (which must also be a `SecureSocket`).
