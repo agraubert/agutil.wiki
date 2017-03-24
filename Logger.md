@@ -1,9 +1,9 @@
-##LOGGER
+## LOGGER
 The `agutil` module includes the `Logger` class, which provides a simple interface for quick logging.  Messages can be logged over specific channels, and each channel can be set to log to a file, stdout, neither, or both.  The actual `Logger` instance is meant to be the point of control for the log.  All `agutil` classes which support logging will log messages through the lambda returned by `Logger.bindToSender()`.
 
 Note: `agutil` also includes `DummyLog`, a default log used in other `agutil` classes which does no actual logging or printing
 
-#####API
+##### API
 * Logger(filename, header="Agutil Logger", log_level=LOGLEVEL_INFO, stdout_level=LOGLEVEL_NONE) _(constructor)_
   Constructs a new `Logger` instance.  If _filename_ is not None, it is taken to be the filename the logger should use for its file log.
   _header_ is a simple description of what is being logged, and is printed to the top of the log.  _log\_level_ sets the minimum allowed channel for messages being logged (see: [Default Channels](#default-channels)).  _stdout\_level_ sets the minimum allowed channel for message to be printed to stdout as they're logged (see: [Default Channels](#default-channels)).
@@ -30,7 +30,7 @@ Note: `agutil` also includes `DummyLog`, a default log used in other `agutil` cl
 * Logger.unmute(mutee)
   Unmutes the sender _mutee_.  A maximum of 1 message from _mutee_ sent while muting was enabled will be displayed.
 
-#####Default Channels
+##### Default Channels
 In addition to supporting any user-created channels, the `Logger` class supports 5 built-in channels:
 * ERROR: For logging errors and exceptions
 * WARN: For logging warnings or minor errors
