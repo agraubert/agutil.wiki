@@ -1,7 +1,7 @@
-##security.AGUTIL-SECURE
+## security.AGUTIL-SECURE
 The `agutil.security` module provides a command line interface for encrypting and decrypting files.
 
-#####COMMAND USAGE
+##### COMMAND USAGE
 * `$ agutil-secure {encrypt, decrypt} input output password [--py33] [-h]`
   Reads from _input_ and either encrypts or decrypts data before writing to _output_.  Note that files encrypted on python 3.3, or using the _--py33_ flag, can only be decrypted on 3.3 (or with the flag) and visa-versa.
 
