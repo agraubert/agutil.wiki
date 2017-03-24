@@ -1,8 +1,8 @@
-##io.SOCKETSERVER
+## io.SOCKETSERVER
 The `agutil.io` module includes the class `SocketServer`.
 `SocketServer` instances provide a simple interface to listen for and accept incoming connections as `Socket` objects.
 
-#####API
+##### API
 * SocketServer(port, address='', queue=3) _(constructor)_
   Begins listening for connections on _port_.  If _address_ is specified, only connections to that specific address will be accepted
   (in the case for systems with multiple addresses).
