@@ -1,4 +1,4 @@
-##agutil utility methods
+## agutil utility methods
 The following utility methods are available directly from the `agutil` module.
 
 * agutil.intToBytes(num, padding\_length=0)
