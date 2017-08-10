@@ -16,3 +16,31 @@ The following utility methods are available directly from the `agutil` module.
 * agutil.split_iterable(seq, length):
 
   Yields iterables which take from _seq_ in chunks up to _length_.  Each iterable returned will yield up to _length_ items.  If chained together, the iterables returned would iterate the same sequence as _seq_.
+
+* agutil.hashfile(_filepath_, _algorithm_='sha1', _length_=None):
+
+  Opens the file at the requested _filepath_ and generates a hash using the specified
+  _algorithm_.  If _filepath_ cannot be found, it raises a `FileNotFoundError`.
+  If _algorithm_ is not available on the current platform, it raises a `ValueError`.
+  If _length_ is provided and is not None, it is passed to `algorithm.digest()`
+  for variable length digest algorithms (**shake_128** and **shake_256**)
+
+* agutil.byteSize(_n_):
+
+  Returns a string with _n_ converted to the highest unit of Bytes where _n_ would
+  be at least 1 (caps at ZiB), rounded to 1 decimal place.  Examples:
+
+  * byteSize(1) = `1B`
+  * byteSize(1023) = `1023B`
+  * byteSize(1024) = `1KiB`
+  * byteSize(856633344) = `816.9MiB`
+  * byteSize(12379856472314232739172) = `10.5ZiB`
+
+* agutil.cmd(_expr_, _display_=True):
+
+  Executes _expr_ in a background shell and returns a `agutil.ShellReturnObject` afterwards.
+  _expr_ can either be a single command string, or a list/tuple of command arguments
+  (which will be quoted and escaped if necessary).
+  If _display_ is True, the stdout and stderr from the background shell will be
+  displayed live in the interpreter in addition to being captured in the
+  returned `agutil.ShellReturnObject`
