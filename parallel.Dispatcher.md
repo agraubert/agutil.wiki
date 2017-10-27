@@ -1,4 +1,4 @@
-## agutil.parallel.Dispatcher
+## parallel.DISPATCHER
 
 **Note:** Due to
 [inherent issues with CPython](https://wiki.python.org/moin/GlobalInterpreterLock),
