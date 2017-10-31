@@ -57,3 +57,15 @@ tmp = [bar(x) for x in range(100)]
 #Now wait for and retrieve the results
 results_2 = [callback() for callback in tmp]
 ```
+
+### When to use parallelize vs parallelize2
+
+Both functions have advantages and disadvantages.
+
+@parallelize is useful in the following conditions:
+* You know exactly how many times you will call the function and you know what the arguments will be for each call
+* You are going to iterate over the results
+
+@parallelize2 is useful in the following conditions:
+* You cannot determine in advance how many times the function will be called
+* You may not need to iterate over the results, but simply need the results at some later point in time
