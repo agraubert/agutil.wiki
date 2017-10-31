@@ -94,3 +94,5 @@ def func(args):
 
 func()() # blocks forever
 ```
+
+`agutil.parallel.parallelize` can be used in recursive functions because the thread count is specific to each invocation, so a recursive call uses its own thread pool
