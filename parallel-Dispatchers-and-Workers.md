@@ -1,0 +1,139 @@
+### agutil.parallel.IterDispatcher
+`agutil.parallel.IterDispatcher` which is derived from the old
+`agutil.parallel.Dispatcher`. It takes a function and iterables of arguments and
+then dispatches background calls and iterates over results as they become available
+
+##### API
+* IterDispatcher(_func_, \*_args_, _maximum_=15, _workertype_=WORKERTYPE_THREAD, \*\*_kwargs_): _(constructor)_
+
+  Constructs a new `IterDispatcher` (similar to the old `Dispatcher` object).
+  _func_ is the function to be run in the background. _maximum_ is the maximum
+  number of background workers that will be allowed to run at once. _workertype_
+  sets the type of workers that will be used (threads or processes) and can be either
+  `agutil.parallel.WORKERTYPE_THREAD` or `agutil.parallel.WORKERTYPE_PROCESS`.
+  The remaining _args_ and _kwargs_ should match the call signature of _func_,
+  except that instead of providing single arguments, you should provide **iterables**
+  of arguments (and keyword arguments). The iterables will be used to dispatch workers
+  in the background, in the order that arguments appear in the iterables.
+
+* IterDispatcher.run()
+
+  Begins the execution of the function and returns a **generator**. Once this method
+  is called, the `IterDispatcher` will begin pulling arguments out of the argument
+  iterables provided in the constructor and start dispatching workers up to the
+  maximum allowed number. The generator will yield results from the background
+  workers **in the order calls were dispatched**, not in the order that workers
+  finish. If an exception is raised during one of the background calls to the function,
+  the `IterDispatcher` will raise that exception when it is time to yield the result
+  from that particular execution. If an exception is raised (either by a background
+  worker, or by the `IterDispatcher` itself) the `IterDispatcher` will halt, and
+  no more work will be completed.
+
+* IterDispatcher.\_\_iter\_\_(): _(iteration)_
+
+  Yields results from `IterDispatcher.run()`. This allows you to construct and
+  immediately iterate over an `IterDispatcher`
+
+* IterDispatcher.is_alive():
+
+  Returns True if the `IterDispatcher` is still running
+
+### agutil.parallel.DemandDispatcher
+`agutil.parallel.DemandDispatcher` implements the dispatching
+logic of `agutil.parallel.parallelize2` which was previously contained in the function
+itself
+
+##### API
+* DemandDispatcher(_func_, _maximum_=15, _workertype_=WORKERTYPE_THREAD): _(constructor)_
+
+  Constructs a new `DemandDispatcher`. _func_ is the function to be executed and
+  _maximum_ is the maximum number of background workers which can be executed at
+  one time. _workertype_ sets the type of workers that will be used (threads or
+  processes) and can be either `agutil.parallel.WORKERTYPE_THREAD` or
+  `agutil.parallel.WORKERTYPE_PROCESS`.
+
+* DemandDispatcher.dispatch(self, \*_args_, \*\*_kwargs_):
+
+  Dispatches a new call to the function provided in the constructor. Immediately
+  returns a callback object. Call the callback object to wait for and return the
+  result of calling `func(*args, **kwargs)`. If an exception is raised during the
+  background execution of the function, it will be raised here. Unlike `IterDispatcher`
+  an exception encountered during background execution **will not** halt the execution
+  of the `DemandDispatcher`. It is the programmer's responsibility to call
+  `DemandDispatcher.close()` when finished. Exceptions encountered by the dispatcher
+  itself will, however, halt the `DemandDispatcher` (no need to call `close()`).
+
+* DemandDispatcher.close():
+
+  Halts background workers and waits for cleanup tasks to complete
+
+### agutil.parallel.ThreadWorker
+`agutil.parallel.ThreadWorker` implements the thread management
+previously used in `agutil.parallel.Dispatcher` with the goal of allowing more
+modularity at the dispatcher level. `ThreadWorker` is best suited for IO-bound
+tasks (reading files, executing shell commands, etc). For CPU-bound tasks, use a
+`ProcessWorker`
+
+**Note:** Thread-based parallelization is not suited for CPU-bound tasks
+
+##### API
+
+* ThreadWorker(_maximum_): _(constructor)_
+
+  Constructs a new `ThreadWorker`. _maximum_ sets the maximum number of threads
+  which can be executed at once
+
+* ThreadWorker.dispatch(_func_, \*_args_, \*\*_kwargs_):
+
+  Queues a call to `func(*args, **kwargs)` with the `ThreadWorker`. This function
+  immediately returns a callback object. Calling the callback object waits for and
+  returns the result of `func(*args, **kwargs)`, or raises the exception encountered
+  during the execution of that function. The `ThreadWorker` takes care of starting
+  and stopping threads, and will dispatch the call once the number of active workers
+  is below the maximum set in the constructor
+
+* ThreadWorker.close():
+
+  Shuts down the `ThreadWorker`. No more calls can be dispatched after calling
+  this method. It is the programmer's responsibility to call this function when
+  finished with the `ThreadWorker`
+
+* ThreadWorker.is_alive():
+
+  Returns True if this `ThreadWorker` has not been closed
+
+### agutil.parallel.ProcessWorker
+`agutil.parallel.ProcessWorker` implements a process
+management backend for Dispatchers using `multiprocessing.Pool`. `ProcessWorker`
+is best suited for CPU-bound tasks (mathematics, string manipulation, etc). `ThreadWorker`
+is recommended for IO-bound tasks as `ProcessWorker` will carry a heavier overhead
+per-worker.
+
+##### API
+
+* ProcessWorker(_maximum_): _(constructor)_
+
+  Constructs a new `ProcessWorker` and creates a process pool using the assigned
+  _maximum_ number of processes. **Be mindful of your hardware**; creating a
+  `ProcessWorker` with more processes than there are available processor cores in
+  your computer will cause performance drawbacks in both python and your system
+  as a whole
+
+* ProcessWorker.dispatch(_func_, \*_args_, \*\*_kwargs_):
+
+  Queues a call to `func(*args, **kwargs)` with the `ProcessWorker`. This function
+  immediately returns a callback object. Calling the callback object waits for and
+  returns the result of `func(*args, **kwargs)`, or raises the exception encountered
+  during the execution of that function. The `ProcessWorker` takes care of submitting
+  the call to the underlying pool, which will be executed when one of the processes
+  in the pool becomes available.
+
+* ProcessWorker.close():
+
+  Shuts down the `ProcessWorker`. No more calls can be dispatched after calling
+  this method. It is the programmer's responsibility to call this function when
+  finished with the `ProcessWorker`
+
+* ProcessWorker.is_alive():
+
+  Returns True if this `ProcessWorker` has not been closed
