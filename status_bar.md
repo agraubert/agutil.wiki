@@ -21,6 +21,15 @@ The display is only updated when necessary, so there is minimal drawback for upd
 
   _debugging_ triggers the status_bar to never print to stdout.  If set true, no output will be produced, but exact string of what *would* be displayed is maintained at all times in the _display_ attribute
 
+* status_bar.iter(_iterable_, _maximum_=None, _iter\_debug_=False, \*\*_kwargs_) _(class method, generator)_
+
+  Takes an _iterable_ and yields elements from it while updating a status bar automatically.
+  The _maximum_ argument is used to set the maximum of the created status bar.
+  If _maximum_ is omitted or None, `len()` will be called on the iterable to determine
+  its size. If _iter\_debug_ is True, this method will first yield the status bar
+  before iterating over elements of the provided iterable (for debugging purposes).
+  _kwargs_ are passed to the `status_bar` constructor.
+
 * status_bar.update(value)
 
   updates the display iff _value_ would require a change in the length of the progress bar, or if it changes the percentage readout by at least _update\_threshold_
