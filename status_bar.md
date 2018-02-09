@@ -30,9 +30,9 @@ The display is only updated when necessary, so there is minimal drawback for upd
   before iterating over elements of the provided iterable (for debugging purposes).
   _kwargs_ are passed to the `status_bar` constructor.
 
-* status_bar.update(value)
+* status_bar.update(value=None)
 
-  updates the display iff _value_ would require a change in the length of the progress bar, or if it changes the percentage readout by at least _update\_threshold_
+  updates the display iff _value_ would require a change in the length of the progress bar, or if it changes the percentage readout by at least _update\_threshold_. If _value_ is None, the bar's current value will be incremented by one.
 
 * status_bar.clear(erase=True)
 
