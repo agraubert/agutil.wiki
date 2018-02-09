@@ -44,3 +44,12 @@ The following utility methods are available directly from the `agutil` module.
   If _display_ is True, the stdout and stderr from the background shell will be
   displayed live in the interpreter in addition to being captured in the
   returned `agutil.ShellReturnObject`
+
+* agutil.first(_iterable_, _predicate_):
+
+  Takes an _iterable_ and returns the first item for which _predicate_(item) is True.
+  If _predicate_ is callable, it must be a function which takes a single argument
+  (if the result of the function is 'Truthly' the item in the iterable will be returned).
+  Alternatively, _predicate_ may be an object, in which case `first()` will return
+  the first item in the _iterable_ which compares equal to the given _predicate_
+  object
