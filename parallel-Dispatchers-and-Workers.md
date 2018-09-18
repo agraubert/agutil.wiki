@@ -4,19 +4,22 @@
 then dispatches background calls and iterates over results as they become available
 
 ##### API
-* IterDispatcher(_func_, \*_args_, _maximum_=15, _workertype_=WORKERTYPE_THREAD, \*\*_kwargs_): _(constructor)_
+* IterDispatcher(_func_, \*_args_, _maximum_=`15`, _workertype_=`WORKERTYPE_THREAD`, \*\*_kwargs_): _(constructor)_
 
   Constructs a new `IterDispatcher` (similar to the old `Dispatcher` object).
   _func_ is the function to be run in the background. _maximum_ is the maximum
   number of background workers that will be allowed to run at once. _workertype_
-  sets the type of workers that will be used (threads or processes) and can be either
-  `agutil.parallel.WORKERTYPE_THREAD` or `agutil.parallel.WORKERTYPE_PROCESS`.
+  sets the type of workers that will be used (threads or processes) and can be any
+  class which follows the Worker interface, but it is recommended that you use
+  `ThreadWorker` or `ProcessWorker` (provide the class name as the parameter, do not
+  provide a class instance).
   The remaining _args_ and _kwargs_ should match the call signature of _func_,
   except that instead of providing single arguments, you should provide **iterables**
   of arguments (and keyword arguments). The iterables will be used to dispatch workers
-  in the background, in the order that arguments appear in the iterables.
+  in the background, in the order that arguments appear in the iterables
 
 * IterDispatcher.run()
+* IterDispatcher.dispatch()
 
   Begins the execution of the function and returns a **generator**. Once this method
   is called, the `IterDispatcher` will begin pulling arguments out of the argument
@@ -29,7 +32,7 @@ then dispatches background calls and iterates over results as they become availa
   worker, or by the `IterDispatcher` itself) the `IterDispatcher` will halt, and
   no more work will be completed.
 
-* IterDispatcher.\_\_iter\_\_(): _(iteration)_
+* IterDispatcher.\_\_iter\_\_(): _(Iteration)_
 
   Yields results from `IterDispatcher.run()`. This allows you to construct and
   immediately iterate over an `IterDispatcher`
@@ -44,13 +47,14 @@ logic of `agutil.parallel.parallelize2` which was previously contained in the fu
 itself
 
 ##### API
-* DemandDispatcher(_func_, _maximum_=15, _workertype_=WORKERTYPE_THREAD): _(constructor)_
+* DemandDispatcher(_func_, _maximum_=`15`, _workertype_=`WORKERTYPE_THREAD`): _(constructor)_
 
   Constructs a new `DemandDispatcher`. _func_ is the function to be executed and
   _maximum_ is the maximum number of background workers which can be executed at
   one time. _workertype_ sets the type of workers that will be used (threads or
-  processes) and can be either `agutil.parallel.WORKERTYPE_THREAD` or
-  `agutil.parallel.WORKERTYPE_PROCESS`.
+  processes) and can be any class which follows the Worker interface, but it is
+  recommended that you use `ThreadWorker` or `ProcessWorker` (provide the class
+  name as the parameter, do not provide a class instance).
 
 * DemandDispatcher.dispatch(self, \*_args_, \*\*_kwargs_):
 
@@ -137,3 +141,33 @@ per-worker.
 * ProcessWorker.is_alive():
 
   Returns True if this `ProcessWorker` has not been closed
+
+##### Worker Interface
+The following is a generic specification for any class which aims to provide a worker
+backend for the parallelization system
+
+* Worker(_maximum_) _(constructor)_
+
+  The constructor should take a _maximum_ argument which sets the maximum number
+  of jobs which may be run at a time. The Worker is expected to enforce this policy
+  and not to actively execute more jobs than the _maximum_
+
+* Worker.work(_func_, _\*args_, _\*\*kwargs_)
+
+  Queues a call to `func(*args, **kwargs)`. The worker is expected to handle jobs
+  on its own in such a way that there are never more than the set _maximum_ number
+  of active jobs. This method should return a callable which, when called, returns
+  the value of `func(*args, **kwargs)` or raises the exception encountered during
+  the execution of that call.
+
+* Worker.close()
+
+  It is expected that after calling this function, the worker should no longer accept
+  new jobs via `work()`. It is up to the implementation on how this is accomplished
+  and whether or not subsequent calls to `work()` raise an exception or return some
+  other value. The worker _may_, but is not required to, call this function in `__del__()`
+
+* Worker.is_alive()
+
+  This function should return `True` before `close()` has been called, and `False`
+  after.
