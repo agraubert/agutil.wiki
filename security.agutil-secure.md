@@ -1,4 +1,4 @@
-## security.AGUTIL-SECURE
+## agutil-secure
 The `agutil.security` module provides a command line interface for encrypting and decrypting files.
 
 ##### COMMAND USAGE
