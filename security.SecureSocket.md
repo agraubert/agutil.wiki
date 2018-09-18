@@ -1,4 +1,4 @@
-## security.SECURESOCKET
+## security.SecureSocket
 The `agutil.security` module includes the `SecureSocket` class, which wraps over an `agutil.io.Socket` instance.
 A `SecureSocket` class allows for encrypted communications using RSA or AES encryption.  This class extends [agutil.io.MPlexSocket](https://github.com/agraubert/agutil/wiki/io.MPlexSocket), so in addition to the methods listed below, it supports all methods of the MPlexSocket class.
 
