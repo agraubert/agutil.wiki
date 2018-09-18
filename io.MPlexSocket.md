@@ -1,4 +1,4 @@
-## agutil.io.MPlexSocket
+## io.MPlexSocket
 This class provides the same interface as `agutil.io.QueuedSocket` but does so without
 the use of background threads. It is meant to serve as a drop-in replacement, but
 due to the significance of the change, it was written as a new class.
