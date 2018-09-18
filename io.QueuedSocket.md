@@ -5,8 +5,12 @@ The `agutil.io` module includes the class `QueuedSocket` which wraps a regular `
 The `.send()` and `.recv()` methods now take an (optional) additional _channel_ argument compared to the methods on a regular `agutil.io.Socket` instance (API below).  `.send()` and `.recv()` will send and receive data across the specified channel.
 
 ##### API
-* QueuedSocket(socket, logmethod=DummyLog) _(constructor)_
-  Takes an `agutil.io.Socket` class to extend.  _logmethod_ specifies a logging object to use.  It defaults to `agutil.DummyLog` (which does not log anything).  _logmethod_ may either be an `agutil.Logger` class, or a bound method returned by `agutil.Logger.bindToSender()`.
+* QueuedSocket(_address_, _port_, _logmethod_=`agutil.DummyLog`) _(Constructor)_
+
+  _address_ and _port_ are used to establish a connection to a remote socket.
+  _logmethod_ specifies a logging object to use (it defaults to `agutil.DummyLog`),
+  but may also be an `agutil.Logger` instance or a bound method returned by
+  `agutil.Logger.bindToSender()`.
 
 * QueuedSocket.send(msg, channel='\_\_orphan\_\_')
   Sends a message over the specified _channel_.  If the _channel_ argument is omitted, it is sent over a default channel.  Channel names **cannot** contain the pipe character ('|', ascii 124), which is used as a delimiter for encoding the channel name into transmissions
