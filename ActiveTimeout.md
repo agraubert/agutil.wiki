@@ -1,4 +1,4 @@
-## agutil.ActiveTimeout
+## ActiveTimeout
 This class has been added to manage a timeout over a set of operations. Specifically,
 to enforce that several blocking operations all complete within the given timeout.
 The enforcement is not automatic, but relies on checking the timeout when possible
