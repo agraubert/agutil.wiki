@@ -1,3 +1,4 @@
+**Deprecation Notice**: `agutil.io.QueuedSocket` is deprecated in favor of [agutil.io.MPlexSocket](https://github.com/agraubert/agutil/wiki/io.MPlexSocket)
 ## io.QUEUEDSOCKET
 The `agutil.io` module includes the class `QueuedSocket` which wraps a regular `agutil.io.Socket` class.
 `QueuedSocket` instances are designed to allow multiple threads to utilize the same socket by dividing data across multiple channels.
