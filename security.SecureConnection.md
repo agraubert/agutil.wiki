@@ -1,5 +1,5 @@
-## security.SECURECONNECTION
-The `agutil.security` module includes the `SecureConnection` class which provides a high-level interface for sending and receiving secure messages and files.  All tasks are run in background threads, each exchanging data over a different channel on the underlying SecureSocket, allowing for many simultaneous tasks to be run.
+## security.SecureConnection
+The `agutil.security` module includes the `SecureConnection` class which provides a high-level interface for sending and receiving secure messages and files.
 
 ##### API
 * SecureConnection(address, port, password=None, rsabits=4096, timeout=3, logmethod=DummyLog) _(constructor)_
@@ -11,27 +11,52 @@ The `agutil.security` module includes the `SecureConnection` class which provide
   _timeout_ sets the default timeout on the internal `SecureSocket`.
   _logmethod_ specifies a logging object to use.  It defaults to `agutil.DummyLog` (which does not log anything).  _logmethod_ may either be an `agutil.Logger` class, or a bound method returned by `agutil.Logger.bindToSender()`.
 
-* SecureConnection.send(msg, retries=1)
+* SecureConnection.send(_msg_):
 
-  Starts a background task to send _msg_ to the remote socket using RSA encryption.  _retries_ sets the number of attempts that will be made to send _msg_ if the remote socket fails to reconstruct and decrypt the message
+  Sends _msg_ to the remote socket using RSA encryption. The RSA signature of _msg_ is also sent.
+  Returns a the task name used to send the _msg_. Use `confirm()` to
+  check if the task was a success
 
-* SecureConnection.read(decode=True, timeout=-1)
+* SecureConnection.confirm(_task_, _timeout_=`-1`):
 
-  Returns the oldest unread message received, or waits until a message is received.  If _decode_ is True, the received bytes object is decoded into a str object before returning.  If _timeout_ is not None, this is the maximum amount of time, in seconds, to wait for an incoming message (raises a socket.timeout exception if no message is received in time).  If _timeout_ is None, `read()` will block indefinitely until a message is received
+  Waits for confirmation of the _task_ from the remote socket.
+  If _timeout_ is a positive number, it waits at most _timeout_ seconds.
+  If _timeout_ is `None`, it blocks indefinitely. If _timeout_ is `-1`, it uses the default timeout specified in the constructor.
+  Returns `True` or `False` indicating success or failure of the task on the remote end. Raises a `socket.Timeout` exception if the _timeout_ expires.
+  Confirmations are sent automatically by the remote socket, but must be `confirm()`-ed manually.
+  If a _task_ fails or times out, it is the programmers responsibility to re-attempt the task, if desired.
 
-* SecureConnection.sendfile(filename)
+* SecureConnection.read(_decode_=`True`, _timeout_=`-1`):
 
-  Starts a background task to send the file specified by the path _filename_.  The file is not immediately sent, however.  The remote socket is sent a request for a file transfer.  The transfer is initiated when the remote socket approves the transfer with `savefile()`.  Because of this, the file should not be deleted until after the transfer is known to be completed. Files are sent and encrypted using an AES CBC cipher with a new randomized 32-byte key for each transfer (the key is exchanged using RSA).
+  Waits for a message from the remote socket.
+  If _timeout_ is a positive number, it waits at most _timeout_ seconds.
+  If _timeout_ is `None`, it blocks indefinitely. If _timeout_ is `-1`, it uses the default timeout specified in the constructor.
+  Returns `True` or `False` indicating success or failure of the task on the remote end. Raises a `socket.Timeout` exception if the _timeout_ expires.
+  If _decode_ is `True`, the message will be decoded to a string when returned
 
-* SecureConnection.savefile(destination, timeout=-1, force=False)
+* SecureConnection.sendfile(_filename_):
 
-  Processes the oldest pending file transfer request or waits up to _timeout_ seconds to receive a request.  If _force_ is True, the request is automatically accepted, otherwise the user is prompted to accept or deny the request.  If the request is accepted (either by _force_ or manual acceptance) it is decrypted and saved to _destination_.  After accepting the request, the `SecureConnection` must receive at least one chunk of data per _timeout_ or the operation will fail
+  Prepares the file specified by _filename_ to be sent and informs the remote socket that the file is available for transfer.
+  Starts a background thread which waits for a response from the remote socket before encrypting and sending the file using AES CBC encryption.
+  Returns a the task name used to send the file. Use `confirm()` to
+  check if the task was a success.
+
+* SecureConnection.savefile(_destination_=`None`, _timeout_=`-1`, _force_=`False`):
+
+  Processes the oldest pending file transfer request or waits at most _timeout_ seconds to receive one.
+  If _timeout_ is a positive number, it waits at most _timeout_ seconds.
+  If _timeout_ is `None`, it blocks indefinitely. If _timeout_ is `-1`, it uses the default timeout specified in the constructor.
+  Returns `True` or `False` indicating success or failure of the task on the remote end. Raises a `socket.Timeout` exception if the _timeout_ expires.
+  If _force_ is not `True`, this method will request user confirmation before completing the transfer.
+  Once the transfer begins, the socket must receive at least one chunk every _timeout_ seconds or it will raise a `socket.Timeout` exception.
+  _destination_ should be the path where the file will be saved.
+  If _destination_ is `None`, the file will be saved in the current directory, using the original filename.
 
 * SecureConnection.shutdown(timeout=-1)
 * SecureConnection.close(timeout=-1)
 
-  Closes the connection.  The `SecureConnection` immediately stops accepting new commands from both the user and the remote socket (but currently queued or running tasks are allowed to queue new tasks).  Waits up to _timeout_ seconds for all currently runnning tasks to complete.  Then (regardless of if all tasks completed or not) it prevents any new tasks from being queued.  Lastly, the internal `SecureSocket` connection is closed.
+  Closes the underlying socket
 
-* secureconnection.flush()
+* SecureConnection.flush()
 
-  Waits for all actively running tasks to complete, then returns
+  Waits for all files to finish sending
