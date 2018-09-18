@@ -64,7 +64,7 @@ For AES encryption, `agutil.security` and `agutil-secure` now use configurable c
     Disable for compatability with the oldest versions of agutil.
     Default: True
 
-## agutil.security.EncryptionCipher
+## security.EncryptionCipher
 `agutil.security.EncryptionCipher` is a configurable cipher that provides
 the AES encryption backend for `agutil-secure` and the `agutil.security` module.
 
@@ -96,7 +96,7 @@ the AES encryption backend for `agutil-secure` and the `agutil.security` module.
   Complete ciphertext is produced by appending the output from `finish()` to the concatenation of the output from any calls to `encrypt()`.
   In other words, `ciphertext = cipher.encrypt(plaintext) + cipher.finish()`
 
-## agutil.security.DecryptionCipher
+## security.DecryptionCipher
 `agutil.security.DecryptionCipher` is a configurable cipher that provides
 the AES decryption backend for `agutil-secure` and the `agutil.security` module.
 
@@ -132,7 +132,7 @@ the AES decryption backend for `agutil-secure` and the `agutil.security` module.
   Complete plaintext is produced by appending the output from `finish()` to the concatenation of the output from any calls to `decrypt()`.
   In other words, `plaintext = cipher.decrypt(ciphertext) + cipher.finish()`
 
-## agutil.security.CipherHeader
+## security.CipherHeader
 `agutil.security.CipherHeader` stores the configuration of an `EncryptionCipher` or `DecryptionCipher`
 and can be used to produce the 16-byte cipher header representing the configuration
 
@@ -196,7 +196,7 @@ and can be used to produce the 16-byte cipher header representing the configurat
   Returns `True` if the current header configuration would enable the use of
   the primary (modern) cipher.
 
-## agutil.security.Bitmask
+## security.Bitmask
 `agutil.security.Bitmask` allows reading and manipulating a single-byte bitmask
 using pythons `[]` indexing API. This class uses an `agutil.search_range` to perform
 underlying bit manipulations and queries
