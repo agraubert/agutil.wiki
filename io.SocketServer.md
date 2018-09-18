@@ -8,8 +8,11 @@ The `agutil.io` module includes the class `SocketServer`.
   (in the case for systems with multiple addresses).
   _queue_ defines how many incoming connections will be queued to be accepted before new connections are rejected
 
-* SocketServer.accept()
-  Blocks until an incoming connection is established, then returns a `Socket` object for the incoming connection
+* SocketServer.accept(_socket\_type_=`agutil.io.Socket`, \*\*_kwargs_):
+
+  Blocks until an incoming connection is established, then returns an object for the incoming connection of type
+  _socket\_type_. The type defaults to `agutil.io.Socket`. Any _kwargs_ are sent to the constructor of the
+  returned socket.
 
 * SocketServer.close()
   Closes and unbinds the socket.  Note that the underlying TCP connection will linger for a few seconds before closing.
