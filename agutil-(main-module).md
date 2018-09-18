@@ -13,9 +13,20 @@ The following utility methods are available directly from the `agutil` module.
 
   Returns a byte sequence equivalent to the XOR of each byte in _b1_ with the corresponding byte in _b2_
 
-* agutil.split_iterable(seq, length):
+* agutil.clump(_seq_, _length_):
+* agutil.split_iterable(_seq_, _length_):
 
-  Yields iterables which take from _seq_ in chunks up to _length_.  Each iterable returned will yield up to _length_ items.  If chained together, the iterables returned would iterate the same sequence as _seq_.
+  Yields iterables which take from _seq_ in chunks up to _length_.  Each iterable returned will yield up to _length_ items.  If chained together, the iterables returned would iterate the same sequence as _seq_. **Note:** You
+  should not use the returned iterables out of order. Each iterable will always
+  yield the correct number of elements, but elements will be out of order if you
+  do not completely exhaust one iterable before moving to the next
+
+* agutil.splice(_seq_):
+
+  Takes an iterable, _seq_, which yields **N** items, each of length **M** and returns
+  a list of **M** generators which each yield **N** items. This is essentially the
+  opposite of the builtin `zip`. The width of _seq_ is determined by its first element,
+  and `splice` will provide a number of iterators equal to that width.
 
 * agutil.hashfile(_filepath_, _algorithm_='sha1', _length_=None):
 
@@ -53,3 +64,22 @@ The following utility methods are available directly from the `agutil` module.
   Alternatively, _predicate_ may be an object, in which case `first()` will return
   the first item in the _iterable_ which compares equal to the given _predicate_
   object
+
+* agutil.context_lock(_lock_, _timeout_=`-1`): _(Context Manager)_
+
+  Returns a context manager object. When entering the context it attempts to
+  acquire the _lock_. If _timeout_ is a non-negative number, it waits at most
+  _timeout_ seconds before raising `agutil.LockTimeoutExceeded`. When exiting
+  the context, it always attempts to release the _lock_, regardless of any
+  exceptions which may have occurred within the context.
+
+* agutil.TimeoutExceeded: _(Exception)_
+
+  `OSError` -> `socket.timeout` -> `agutil.TimeoutExceeded`
+  This exception is raised by `agutil.ActiveTimeout` when the timeout has expired
+
+* agutil.LockTimeoutExceeded: _(Exception)_
+
+  `OSError` -> `socket.timeout` -> `agutil.TimeoutExceeded` -> `agutil.LockTimeoutExceeded`
+  This exception is raised by `agutil.context_lock` when it fails to acquire the
+  lock within the provided timeout
