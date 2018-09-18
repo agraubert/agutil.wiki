@@ -1,4 +1,4 @@
-## io.SOCKETSERVER
+## io.SocketServer
 The `agutil.io` module includes the class `SocketServer`.
 `SocketServer` instances provide a simple interface to listen for and accept incoming connections as `Socket` objects.
 
