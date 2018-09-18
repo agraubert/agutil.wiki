@@ -1,4 +1,4 @@
-### agutil.parallel.IterDispatcher
+## parallel.IterDispatcher
 `agutil.parallel.IterDispatcher` which is derived from the old
 `agutil.parallel.Dispatcher`. It takes a function and iterables of arguments and
 then dispatches background calls and iterates over results as they become available
@@ -41,7 +41,7 @@ then dispatches background calls and iterates over results as they become availa
 
   Returns True if the `IterDispatcher` is still running
 
-### agutil.parallel.DemandDispatcher
+## parallel.DemandDispatcher
 `agutil.parallel.DemandDispatcher` implements the dispatching
 logic of `agutil.parallel.parallelize2` which was previously contained in the function
 itself
@@ -71,7 +71,7 @@ itself
 
   Halts background workers and waits for cleanup tasks to complete
 
-### agutil.parallel.ThreadWorker
+## parallel.ThreadWorker
 `agutil.parallel.ThreadWorker` implements the thread management
 previously used in `agutil.parallel.Dispatcher` with the goal of allowing more
 modularity at the dispatcher level. `ThreadWorker` is best suited for IO-bound
@@ -106,7 +106,7 @@ tasks (reading files, executing shell commands, etc). For CPU-bound tasks, use a
 
   Returns True if this `ThreadWorker` has not been closed
 
-### agutil.parallel.ProcessWorker
+## parallel.ProcessWorker
 `agutil.parallel.ProcessWorker` implements a process
 management backend for Dispatchers using `multiprocessing.Pool`. `ProcessWorker`
 is best suited for CPU-bound tasks (mathematics, string manipulation, etc). `ThreadWorker`
