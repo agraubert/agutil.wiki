@@ -1,5 +1,5 @@
 **Deprecation Notice**: `agutil.io.QueuedSocket` is deprecated in favor of [agutil.io.MPlexSocket](https://github.com/agraubert/agutil/wiki/io.MPlexSocket)
-## io.QUEUEDSOCKET
+## io.QueuedSocket
 The `agutil.io` module includes the class `QueuedSocket` which wraps a regular `agutil.io.Socket` class.
 `QueuedSocket` instances are designed to allow multiple threads to utilize the same socket by dividing data across multiple channels.
 The `.send()` and `.recv()` methods now take an (optional) additional _channel_ argument compared to the methods on a regular `agutil.io.Socket` instance (API below).  `.send()` and `.recv()` will send and receive data across the specified channel.
