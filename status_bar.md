@@ -4,7 +4,7 @@ A `status_bar` instance provides a status indicator which can be updated at any 
 The display is only updated when necessary, so there is minimal drawback for updating the instance frequently
 
 ###### API
-* status_bar(_maximum_, _show\_percent_=`True`, _init_=`True`, _prepend_=`""`, _append_=`""`, _cols_=`int(get\_terminal\_size()[0]/2)`, _update\_threshold_=`.00005`, _debugging_=`False`, _file_=`sys.stdout`): _(Constructor)_
+* status_bar(_maximum_, _show\_percent_=`True`, _init_=`True`, _prepend_=`""`, _append_=`""`, _cols_=`int(get\_terminal\_size()[0]/2)`, _update\_threshold_=`.00005`, _debugging_=`False`, _file_=`None`): _(Constructor)_
 
   Creates a new status_bar instance ranging from 0 to _maximum_.
   _show\_percent_ toggles whether or not a percentage meter should be displayed to the right of the bar.
@@ -14,8 +14,7 @@ The display is only updated when necessary, so there is minimal drawback for upd
   _cols_ sets how long the bar should be.  It defaults to half the terminal size.
   _update\_threshold_ sets the minimum change in percentage to trigger an update to the percentage meter.
   _debugging_ triggers the status_bar to never print to stdout.  If set true, no output will be produced, but exact string of what *would* be displayed is maintained at all times in the _display_ attribute.
-  _file_ sets the file object where the status bar will be displayed. Defaults to
-  stdout.
+  _file_ sets the file object where the status bar will be displayed. If _file_ is `None` (default), the status_bar will use sys.stdout
 
 * status_bar.iter(_iterable_, _maximum_=None, _iter\_debug_=False, \*\*_kwargs_): _(Classmethod, Generator)_
 
