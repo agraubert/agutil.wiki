@@ -88,13 +88,18 @@ tasks (reading files, executing shell commands, etc). For CPU-bound tasks, use a
   which can be executed at once
 
 * ThreadWorker.dispatch(_func_, \*_args_, \*\*_kwargs_):
+* ThreadWorker.work(_func_, \*_args_, \*\*_kwargs_)
 
   Queues a call to `func(*args, **kwargs)` with the `ThreadWorker`. This function
   immediately returns a callback object. Calling the callback object waits for and
   returns the result of `func(*args, **kwargs)`, or raises the exception encountered
   during the execution of that function. The `ThreadWorker` takes care of starting
   and stopping threads, and will dispatch the call once the number of active workers
-  is below the maximum set in the constructor
+  is below the maximum set in the constructor. The callback object has the following attributes:
+    * `func` : The function executed
+    * `args` : The positional argument given
+    * `kwargs` : The keyword arguments given
+    * `poll` : A function which returns True if the function has completed execution and is ready to return a result
 
 * ThreadWorker.close():
 
@@ -124,13 +129,18 @@ per-worker.
   as a whole
 
 * ProcessWorker.dispatch(_func_, \*_args_, \*\*_kwargs_):
+* ProcessWorker.work(_func_, \*_args_, \*\*_kwargs_)
 
   Queues a call to `func(*args, **kwargs)` with the `ProcessWorker`. This function
   immediately returns a callback object. Calling the callback object waits for and
   returns the result of `func(*args, **kwargs)`, or raises the exception encountered
   during the execution of that function. The `ProcessWorker` takes care of submitting
   the call to the underlying pool, which will be executed when one of the processes
-  in the pool becomes available.
+  in the pool becomes available. The callback object has the following attributes:
+    * `func` : The function executed
+    * `args` : The positional argument given
+    * `kwargs` : The keyword arguments given
+    * `poll` : A function which returns True if the function has completed execution and is ready to return a result
 
 * ProcessWorker.close():
 
